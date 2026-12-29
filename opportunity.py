@@ -81,6 +81,22 @@ class Competitor(ModelSQL, ModelView):
             if competitor.party == self.party:
                 return competitor.id
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.party:
+            parts.append(self.party.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('product.rec_name', *clause[1:]),
+            ('party.rec_name', *clause[1:]),
+            ]
+
 
 class Opportunity(metaclass=PoolMeta):
     __name__ = 'sale.opportunity'
