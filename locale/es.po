@@ -217,3 +217,11 @@ msgstr "Origen interno"
 msgctxt "view:product.template:"
 msgid "SWOT"
 msgstr "DAFO"
+
+msgctxt "model:product.competitor,string:"
+msgid "Product Competitor"
+msgstr "Producto competidor"
+
+msgctxt "model:sale.opportunity.competitor,string:"
+msgid "Sale Opportunity Competitor"
+msgstr "Competidor de la oportunidad de venta"
